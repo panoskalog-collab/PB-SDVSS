@@ -1,0 +1,487 @@
+PB-SDVSS (Abe--Okamoto-based) OpenSSL multi-core benchmark metadata
+============================================================
+Benchmark mode: OpenMP multi-threaded process, _OPENMP=201511
+Requested threads: 4, actual observed: 4
+Requested CPU affinity: 0-3
+Timing method: clock_gettime(CLOCK_MONOTONIC), wall-clock; us/op = elapsed / operations
+Message length: 200 bytes, info length: 32 bytes
+Iterations per run: 5000, warm-up: 500, repetitions: 10
+Issue: complete signer+user session with cached z = F(info)
+Verify datasets: A valid; B hard-invalid (K corrupted, full EC check); C mixed 50/50
+Compiler flags recorded: -O3 -Wall -Wextra -fopenmp
+OpenSSL: OpenSSL 3.5.6 7 Apr 2026
+Compiler: GCC-compatible 14.2.0
+CPU online cores: 4
+System: Linux 6.12.75+rpt-rpi-v8 aarch64 vanet
+Raspberry/Pi model: Raspberry Pi 4 Model B Rev 1.4
+CPU governor cpu0: ondemand
+CPU governor cpu1: ondemand
+CPU governor cpu2: ondemand
+CPU governor cpu3: ondemand
+============================================================
+
+============================================================
+Curve: prime192v1 (NIST P-192) [p192], NID=409
+Requested OpenMP threads: 4; actual observed: 4
+Dataset size / timed operations: 5000
+============================================================
+  Building datasets A/B/C outside timed region...
+    A: 5000 valid signatures
+    B: 5000 hard-invalid signatures (K corrupted)
+    C: 5000 mixed signatures, 50% valid / 50% hard-invalid
+  Signature: 122 bytes (compressed points); hash-to-curve DST "PBSDVSS-AO-V01-F-with-P192_XMD:SHA-256_SSWU_RO_"
+
+  F(info), multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       63.968 us/op
+    median:     63.695 us/op
+    std. dev.:  0.449 us/op over 10 repeated runs
+    throughput: 15632.92 ops/sec, based on mean
+
+  PB-SDVSS.Issue, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       3697.952 us/op
+    median:     3694.963 us/op
+    std. dev.:  11.868 us/op over 10 repeated runs
+    throughput: 270.42 ops/sec, based on mean
+    failures: 0
+
+  PB-SDVSS.Verify dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       659.696 us/op
+    median:     658.417 us/op
+    std. dev.:  3.329 us/op over 10 repeated runs
+    throughput: 1515.85 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+  PB-SDVSS.Verify dataset B-invalid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       663.624 us/op
+    median:     658.871 us/op
+    std. dev.:  12.284 us/op over 10 repeated runs
+    throughput: 1506.88 ops/sec, based on mean
+    accepted: 0, rejected: 5000, mismatches: 0
+
+  PB-SDVSS.Verify dataset C-mixed, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       661.358 us/op
+    median:     659.590 us/op
+    std. dev.:  6.357 us/op over 10 repeated runs
+    throughput: 1512.04 ops/sec, based on mean
+    accepted: 2500, rejected: 2500, mismatches: 0
+
+  PB-SDVSS.Verify+F dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       725.119 us/op
+    median:     723.931 us/op
+    std. dev.:  3.609 us/op over 10 repeated runs
+    throughput: 1379.08 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+============================================================
+Curve: secp224r1 (NIST P-224) [p224], NID=713
+Requested OpenMP threads: 4; actual observed: 4
+Dataset size / timed operations: 5000
+============================================================
+  Building datasets A/B/C outside timed region...
+    A: 5000 valid signatures
+    B: 5000 hard-invalid signatures (K corrupted)
+    C: 5000 mixed signatures, 50% valid / 50% hard-invalid
+  Signature: 142 bytes (compressed points); hash-to-curve DST "PBSDVSS-AO-V01-F-with-P224_XMD:SHA-256_SSWU_RO_"
+
+  F(info), multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1302.358 us/op
+    median:     1298.984 us/op
+    std. dev.:  7.349 us/op over 10 repeated runs
+    throughput: 767.84 ops/sec, based on mean
+
+  PB-SDVSS.Issue, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       976.804 us/op
+    median:     973.904 us/op
+    std. dev.:  7.635 us/op over 10 repeated runs
+    throughput: 1023.75 ops/sec, based on mean
+    failures: 0
+
+  PB-SDVSS.Verify dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       225.794 us/op
+    median:     225.705 us/op
+    std. dev.:  0.232 us/op over 10 repeated runs
+    throughput: 4428.81 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+  PB-SDVSS.Verify dataset B-invalid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       225.583 us/op
+    median:     225.403 us/op
+    std. dev.:  0.339 us/op over 10 repeated runs
+    throughput: 4432.96 ops/sec, based on mean
+    accepted: 0, rejected: 5000, mismatches: 0
+
+  PB-SDVSS.Verify dataset C-mixed, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       227.750 us/op
+    median:     225.458 us/op
+    std. dev.:  6.807 us/op over 10 repeated runs
+    throughput: 4390.78 ops/sec, based on mean
+    accepted: 2500, rejected: 2500, mismatches: 0
+
+  PB-SDVSS.Verify+F dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1530.760 us/op
+    median:     1527.904 us/op
+    std. dev.:  8.233 us/op over 10 repeated runs
+    throughput: 653.27 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+============================================================
+Curve: prime256v1 (NIST P-256) [p256], NID=415
+Requested OpenMP threads: 4; actual observed: 4
+Dataset size / timed operations: 5000
+============================================================
+  Building datasets A/B/C outside timed region...
+    A: 5000 valid signatures
+    B: 5000 hard-invalid signatures (K corrupted)
+    C: 5000 mixed signatures, 50% valid / 50% hard-invalid
+  Signature: 162 bytes (compressed points); hash-to-curve DST "PBSDVSS-AO-V01-F-with-P256_XMD:SHA-256_SSWU_RO_"
+
+  F(info), multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       84.339 us/op
+    median:     83.924 us/op
+    std. dev.:  1.383 us/op over 10 repeated runs
+    throughput: 11856.86 ops/sec, based on mean
+
+  PB-SDVSS.Issue, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       737.421 us/op
+    median:     734.850 us/op
+    std. dev.:  8.155 us/op over 10 repeated runs
+    throughput: 1356.08 ops/sec, based on mean
+    failures: 0
+
+  PB-SDVSS.Verify dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       182.701 us/op
+    median:     181.159 us/op
+    std. dev.:  3.987 us/op over 10 repeated runs
+    throughput: 5473.43 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+  PB-SDVSS.Verify dataset B-invalid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       180.792 us/op
+    median:     180.806 us/op
+    std. dev.:  0.297 us/op over 10 repeated runs
+    throughput: 5531.22 ops/sec, based on mean
+    accepted: 0, rejected: 5000, mismatches: 0
+
+  PB-SDVSS.Verify dataset C-mixed, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       180.881 us/op
+    median:     180.789 us/op
+    std. dev.:  0.281 us/op over 10 repeated runs
+    throughput: 5528.48 ops/sec, based on mean
+    accepted: 2500, rejected: 2500, mismatches: 0
+
+  PB-SDVSS.Verify+F dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       267.404 us/op
+    median:     265.651 us/op
+    std. dev.:  5.398 us/op over 10 repeated runs
+    throughput: 3739.66 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+============================================================
+Curve: secp256k1 (Bitcoin) [k256], NID=714
+Requested OpenMP threads: 4; actual observed: 4
+Dataset size / timed operations: 5000
+============================================================
+  Building datasets A/B/C outside timed region...
+    A: 5000 valid signatures
+    B: 5000 hard-invalid signatures (K corrupted)
+    C: 5000 mixed signatures, 50% valid / 50% hard-invalid
+  Signature: 162 bytes (compressed points); hash-to-curve DST "PBSDVSS-AO-V01-F-with-secp256k1_XMD:SHA-256_SSWU_RO_"
+
+  F(info), multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       147.402 us/op
+    median:     147.504 us/op
+    std. dev.:  0.265 us/op over 10 repeated runs
+    throughput: 6784.19 ops/sec, based on mean
+
+  PB-SDVSS.Issue, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       6337.314 us/op
+    median:     6340.385 us/op
+    std. dev.:  27.515 us/op over 10 repeated runs
+    throughput: 157.80 ops/sec, based on mean
+    failures: 0
+
+  PB-SDVSS.Verify dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1117.743 us/op
+    median:     1117.723 us/op
+    std. dev.:  6.390 us/op over 10 repeated runs
+    throughput: 894.66 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+  PB-SDVSS.Verify dataset B-invalid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1116.992 us/op
+    median:     1114.021 us/op
+    std. dev.:  8.850 us/op over 10 repeated runs
+    throughput: 895.26 ops/sec, based on mean
+    accepted: 0, rejected: 5000, mismatches: 0
+
+  PB-SDVSS.Verify dataset C-mixed, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1116.464 us/op
+    median:     1114.859 us/op
+    std. dev.:  5.873 us/op over 10 repeated runs
+    throughput: 895.68 ops/sec, based on mean
+    accepted: 2500, rejected: 2500, mismatches: 0
+
+  PB-SDVSS.Verify+F dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1266.443 us/op
+    median:     1264.651 us/op
+    std. dev.:  7.093 us/op over 10 repeated runs
+    throughput: 789.61 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+============================================================
+Curve: secp384r1 (NIST P-384) [p384], NID=715
+Requested OpenMP threads: 4; actual observed: 4
+Dataset size / timed operations: 5000
+============================================================
+  Building datasets A/B/C outside timed region...
+    A: 5000 valid signatures
+    B: 5000 hard-invalid signatures (K corrupted)
+    C: 5000 mixed signatures, 50% valid / 50% hard-invalid
+  Signature: 242 bytes (compressed points); hash-to-curve DST "PBSDVSS-AO-V01-F-with-P384_XMD:SHA-384_SSWU_RO_"
+
+  F(info), multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       167.481 us/op
+    median:     167.412 us/op
+    std. dev.:  0.422 us/op over 10 repeated runs
+    throughput: 5970.81 ops/sec, based on mean
+
+  PB-SDVSS.Issue, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       4925.010 us/op
+    median:     4919.262 us/op
+    std. dev.:  15.618 us/op over 10 repeated runs
+    throughput: 203.05 ops/sec, based on mean
+    failures: 0
+
+  PB-SDVSS.Verify dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1214.757 us/op
+    median:     1124.205 us/op
+    std. dev.:  197.353 us/op over 10 repeated runs
+    throughput: 823.21 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+  PB-SDVSS.Verify dataset B-invalid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1276.828 us/op
+    median:     1194.153 us/op
+    std. dev.:  171.096 us/op over 10 repeated runs
+    throughput: 783.19 ops/sec, based on mean
+    accepted: 0, rejected: 5000, mismatches: 0
+
+  PB-SDVSS.Verify dataset C-mixed, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1341.864 us/op
+    median:     1371.451 us/op
+    std. dev.:  176.389 us/op over 10 repeated runs
+    throughput: 745.23 ops/sec, based on mean
+    accepted: 2500, rejected: 2500, mismatches: 0
+
+  PB-SDVSS.Verify+F dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1294.571 us/op
+    median:     1289.620 us/op
+    std. dev.:  9.416 us/op over 10 repeated runs
+    throughput: 772.46 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+============================================================
+Curve: secp521r1 (NIST P-521) [p521], NID=716
+Requested OpenMP threads: 4; actual observed: 4
+Dataset size / timed operations: 5000
+============================================================
+  Building datasets A/B/C outside timed region...
+    A: 5000 valid signatures
+    B: 5000 hard-invalid signatures (K corrupted)
+    C: 5000 mixed signatures, 50% valid / 50% hard-invalid
+  Signature: 332 bytes (compressed points); hash-to-curve DST "PBSDVSS-AO-V01-F-with-P521_XMD:SHA-512_SSWU_RO_"
+
+  F(info), multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       308.741 us/op
+    median:     307.565 us/op
+    std. dev.:  3.190 us/op over 10 repeated runs
+    throughput: 3238.96 ops/sec, based on mean
+
+  PB-SDVSS.Issue, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       7301.623 us/op
+    median:     7301.504 us/op
+    std. dev.:  10.355 us/op over 10 repeated runs
+    throughput: 136.96 ops/sec, based on mean
+    failures: 0
+
+  PB-SDVSS.Verify dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1669.320 us/op
+    median:     1666.240 us/op
+    std. dev.:  6.729 us/op over 10 repeated runs
+    throughput: 599.05 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+  PB-SDVSS.Verify dataset B-invalid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1667.923 us/op
+    median:     1665.631 us/op
+    std. dev.:  5.645 us/op over 10 repeated runs
+    throughput: 599.55 ops/sec, based on mean
+    accepted: 0, rejected: 5000, mismatches: 0
+
+  PB-SDVSS.Verify dataset C-mixed, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1671.997 us/op
+    median:     1669.323 us/op
+    std. dev.:  6.583 us/op over 10 repeated runs
+    throughput: 598.09 ops/sec, based on mean
+    accepted: 2500, rejected: 2500, mismatches: 0
+
+  PB-SDVSS.Verify+F dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1981.728 us/op
+    median:     1975.967 us/op
+    std. dev.:  9.397 us/op over 10 repeated runs
+    throughput: 504.61 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+============================================================
+Curve: brainpoolP256r1 [bp256], NID=927
+Requested OpenMP threads: 4; actual observed: 4
+Dataset size / timed operations: 5000
+============================================================
+  Building datasets A/B/C outside timed region...
+    A: 5000 valid signatures
+    B: 5000 hard-invalid signatures (K corrupted)
+    C: 5000 mixed signatures, 50% valid / 50% hard-invalid
+  Signature: 162 bytes (compressed points); hash-to-curve DST "PBSDVSS-AO-V01-F-with-brainpoolP256r1_XMD:SHA-256_SSWU_RO_"
+
+  F(info), multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       89.197 us/op
+    median:     89.173 us/op
+    std. dev.:  0.367 us/op over 10 repeated runs
+    throughput: 11211.15 ops/sec, based on mean
+
+  PB-SDVSS.Issue, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       5786.591 us/op
+    median:     5784.721 us/op
+    std. dev.:  11.085 us/op over 10 repeated runs
+    throughput: 172.81 ops/sec, based on mean
+    failures: 0
+
+  PB-SDVSS.Verify dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1037.892 us/op
+    median:     1034.803 us/op
+    std. dev.:  7.048 us/op over 10 repeated runs
+    throughput: 963.49 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+  PB-SDVSS.Verify dataset B-invalid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1038.354 us/op
+    median:     1034.042 us/op
+    std. dev.:  9.612 us/op over 10 repeated runs
+    throughput: 963.06 ops/sec, based on mean
+    accepted: 0, rejected: 5000, mismatches: 0
+
+  PB-SDVSS.Verify dataset C-mixed, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1036.279 us/op
+    median:     1032.907 us/op
+    std. dev.:  8.698 us/op over 10 repeated runs
+    throughput: 964.99 ops/sec, based on mean
+    accepted: 2500, rejected: 2500, mismatches: 0
+
+  PB-SDVSS.Verify+F dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       1126.391 us/op
+    median:     1124.593 us/op
+    std. dev.:  6.704 us/op over 10 repeated runs
+    throughput: 887.79 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+============================================================
+Curve: brainpoolP384r1 [bp384], NID=931
+Requested OpenMP threads: 4; actual observed: 4
+Dataset size / timed operations: 5000
+============================================================
+  Building datasets A/B/C outside timed region...
+    A: 5000 valid signatures
+    B: 5000 hard-invalid signatures (K corrupted)
+    C: 5000 mixed signatures, 50% valid / 50% hard-invalid
+  Signature: 242 bytes (compressed points); hash-to-curve DST "PBSDVSS-AO-V01-F-with-brainpoolP384r1_XMD:SHA-384_SSWU_RO_"
+
+  F(info), multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       172.096 us/op
+    median:     170.586 us/op
+    std. dev.:  3.446 us/op over 10 repeated runs
+    throughput: 5810.72 ops/sec, based on mean
+
+  PB-SDVSS.Issue, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       15058.691 us/op
+    median:     15046.992 us/op
+    std. dev.:  40.099 us/op over 10 repeated runs
+    throughput: 66.41 ops/sec, based on mean
+    failures: 0
+
+  PB-SDVSS.Verify dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       2652.086 us/op
+    median:     2651.652 us/op
+    std. dev.:  9.304 us/op over 10 repeated runs
+    throughput: 377.06 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+  PB-SDVSS.Verify dataset B-invalid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       2652.700 us/op
+    median:     2651.456 us/op
+    std. dev.:  8.239 us/op over 10 repeated runs
+    throughput: 376.97 ops/sec, based on mean
+    accepted: 0, rejected: 5000, mismatches: 0
+
+  PB-SDVSS.Verify dataset C-mixed, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       2656.393 us/op
+    median:     2650.342 us/op
+    std. dev.:  13.821 us/op over 10 repeated runs
+    throughput: 376.45 ops/sec, based on mean
+    accepted: 2500, rejected: 2500, mismatches: 0
+
+  PB-SDVSS.Verify+F dataset A-valid, multi-threaded:
+    threads: 4, operations: 5000 per run
+    mean:       2825.616 us/op
+    median:     2822.130 us/op
+    std. dev.:  10.946 us/op over 10 repeated runs
+    throughput: 353.91 ops/sec, based on mean
+    accepted: 5000, rejected: 0, mismatches: 0
+
+CSV results written to: pbsdvss_ao_multicore_all_curves_raspberry.csv

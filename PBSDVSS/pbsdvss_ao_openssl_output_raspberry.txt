@@ -1,0 +1,315 @@
+CPU affinity: pinned to core 0
+============================================================
+Self-tests
+============================================================
+RFC 9380 hash_to_curve test vectors (Appendix J) and Z (Appendix H.2):
+    [ok]   P-256: find_z_sswu gives Z = -10
+    [ok]   P-256: 5/5 RFC 9380 vectors match
+    [ok]   P-384: find_z_sswu gives Z = -12
+    [ok]   P-384: 5/5 RFC 9380 vectors match
+    [ok]   P-521: find_z_sswu gives Z = -4
+    [ok]   P-521: 5/5 RFC 9380 vectors match
+    [ok]   secp256k1: find_z_sswu gives Z = -11
+    [ok]   secp256k1: 5/5 RFC 9380 vectors match
+Curve prime192v1 (NIST P-192):
+  Functional tests (50 sessions):
+    [ok]   honest issuing completes (user checks pass)
+    [ok]   honest signatures verify
+    [ok]   encode/decode round trip verifies
+    [ok]   Simul outputs verify
+    [ok]   reject: different message
+    [ok]   reject: different info
+    [ok]   reject: different designated verifier
+    [ok]   reject: signature issued for another verifier
+    [ok]   reject: each of alpha, K, omega, tau, delta modified
+    [ok]   info substitution: honest user check fails
+    [ok]   info substitution: forged signature for info_B rejected
+    [ok]   user rejects inconsistent signer response
+    [ok]   user rejects an incorrect R (selective failure), also with a proof for another r
+    [ok]   user rejects a modified proof (ch or sp)
+    [ok]   user accepts valid keys and rejects the identity as y or k
+    [ok]   session policy: one open session per info, cap on completed sessions
+Curve secp224r1 (NIST P-224):
+  Functional tests (50 sessions):
+    [ok]   honest issuing completes (user checks pass)
+    [ok]   honest signatures verify
+    [ok]   encode/decode round trip verifies
+    [ok]   Simul outputs verify
+    [ok]   reject: different message
+    [ok]   reject: different info
+    [ok]   reject: different designated verifier
+    [ok]   reject: signature issued for another verifier
+    [ok]   reject: each of alpha, K, omega, tau, delta modified
+    [ok]   info substitution: honest user check fails
+    [ok]   info substitution: forged signature for info_B rejected
+    [ok]   user rejects inconsistent signer response
+    [ok]   user rejects an incorrect R (selective failure), also with a proof for another r
+    [ok]   user rejects a modified proof (ch or sp)
+    [ok]   user accepts valid keys and rejects the identity as y or k
+    [ok]   session policy: one open session per info, cap on completed sessions
+Curve prime256v1 (NIST P-256):
+  Functional tests (50 sessions):
+    [ok]   honest issuing completes (user checks pass)
+    [ok]   honest signatures verify
+    [ok]   encode/decode round trip verifies
+    [ok]   Simul outputs verify
+    [ok]   reject: different message
+    [ok]   reject: different info
+    [ok]   reject: different designated verifier
+    [ok]   reject: signature issued for another verifier
+    [ok]   reject: each of alpha, K, omega, tau, delta modified
+    [ok]   info substitution: honest user check fails
+    [ok]   info substitution: forged signature for info_B rejected
+    [ok]   user rejects inconsistent signer response
+    [ok]   user rejects an incorrect R (selective failure), also with a proof for another r
+    [ok]   user rejects a modified proof (ch or sp)
+    [ok]   user accepts valid keys and rejects the identity as y or k
+    [ok]   session policy: one open session per info, cap on completed sessions
+Curve secp256k1 (Bitcoin):
+  Functional tests (50 sessions):
+    [ok]   honest issuing completes (user checks pass)
+    [ok]   honest signatures verify
+    [ok]   encode/decode round trip verifies
+    [ok]   Simul outputs verify
+    [ok]   reject: different message
+    [ok]   reject: different info
+    [ok]   reject: different designated verifier
+    [ok]   reject: signature issued for another verifier
+    [ok]   reject: each of alpha, K, omega, tau, delta modified
+    [ok]   info substitution: honest user check fails
+    [ok]   info substitution: forged signature for info_B rejected
+    [ok]   user rejects inconsistent signer response
+    [ok]   user rejects an incorrect R (selective failure), also with a proof for another r
+    [ok]   user rejects a modified proof (ch or sp)
+    [ok]   user accepts valid keys and rejects the identity as y or k
+    [ok]   session policy: one open session per info, cap on completed sessions
+Curve secp384r1 (NIST P-384):
+  Functional tests (50 sessions):
+    [ok]   honest issuing completes (user checks pass)
+    [ok]   honest signatures verify
+    [ok]   encode/decode round trip verifies
+    [ok]   Simul outputs verify
+    [ok]   reject: different message
+    [ok]   reject: different info
+    [ok]   reject: different designated verifier
+    [ok]   reject: signature issued for another verifier
+    [ok]   reject: each of alpha, K, omega, tau, delta modified
+    [ok]   info substitution: honest user check fails
+    [ok]   info substitution: forged signature for info_B rejected
+    [ok]   user rejects inconsistent signer response
+    [ok]   user rejects an incorrect R (selective failure), also with a proof for another r
+    [ok]   user rejects a modified proof (ch or sp)
+    [ok]   user accepts valid keys and rejects the identity as y or k
+    [ok]   session policy: one open session per info, cap on completed sessions
+Curve secp521r1 (NIST P-521):
+  Functional tests (50 sessions):
+    [ok]   honest issuing completes (user checks pass)
+    [ok]   honest signatures verify
+    [ok]   encode/decode round trip verifies
+    [ok]   Simul outputs verify
+    [ok]   reject: different message
+    [ok]   reject: different info
+    [ok]   reject: different designated verifier
+    [ok]   reject: signature issued for another verifier
+    [ok]   reject: each of alpha, K, omega, tau, delta modified
+    [ok]   info substitution: honest user check fails
+    [ok]   info substitution: forged signature for info_B rejected
+    [ok]   user rejects inconsistent signer response
+    [ok]   user rejects an incorrect R (selective failure), also with a proof for another r
+    [ok]   user rejects a modified proof (ch or sp)
+    [ok]   user accepts valid keys and rejects the identity as y or k
+    [ok]   session policy: one open session per info, cap on completed sessions
+Curve brainpoolP256r1:
+  Functional tests (50 sessions):
+    [ok]   honest issuing completes (user checks pass)
+    [ok]   honest signatures verify
+    [ok]   encode/decode round trip verifies
+    [ok]   Simul outputs verify
+    [ok]   reject: different message
+    [ok]   reject: different info
+    [ok]   reject: different designated verifier
+    [ok]   reject: signature issued for another verifier
+    [ok]   reject: each of alpha, K, omega, tau, delta modified
+    [ok]   info substitution: honest user check fails
+    [ok]   info substitution: forged signature for info_B rejected
+    [ok]   user rejects inconsistent signer response
+    [ok]   user rejects an incorrect R (selective failure), also with a proof for another r
+    [ok]   user rejects a modified proof (ch or sp)
+    [ok]   user accepts valid keys and rejects the identity as y or k
+    [ok]   session policy: one open session per info, cap on completed sessions
+Curve brainpoolP384r1:
+  Functional tests (50 sessions):
+    [ok]   honest issuing completes (user checks pass)
+    [ok]   honest signatures verify
+    [ok]   encode/decode round trip verifies
+    [ok]   Simul outputs verify
+    [ok]   reject: different message
+    [ok]   reject: different info
+    [ok]   reject: different designated verifier
+    [ok]   reject: signature issued for another verifier
+    [ok]   reject: each of alpha, K, omega, tau, delta modified
+    [ok]   info substitution: honest user check fails
+    [ok]   info substitution: forged signature for info_B rejected
+    [ok]   user rejects inconsistent signer response
+    [ok]   user rejects an incorrect R (selective failure), also with a proof for another r
+    [ok]   user rejects a modified proof (ch or sp)
+    [ok]   user accepts valid keys and rejects the identity as y or k
+    [ok]   session policy: one open session per info, cap on completed sessions
+Self-tests: all passed (0 failures)
+
+============================================================
+PB-SDVSS (Abe--Okamoto-based) OpenSSL benchmark metadata
+============================================================
+Benchmark mode: single-threaded process, requested core 0
+Timing method: clock_gettime(CLOCK_MONOTONIC), wall-clock
+Message length: 200 bytes, info length: 32 bytes
+Iterations per repeated run: 1000, warm-up: 100, repetitions: 10
+Timed regions: each algorithm separately; message/info generation excluded.
+  'cached z' variants exclude F(info) (computed once per info, e.g., per epoch).
+Compiler flags recorded: -O3 -Wall -Wextra
+OpenSSL: OpenSSL 3.5.6 7 Apr 2026
+Compiler: GCC-compatible 14.2.0
+Raspberry/Pi model: Raspberry Pi 4 Model B Rev 1.4
+CPU online cores: 4
+CPU governor cpu0: ondemand
+CPU governor cpu1: ondemand
+CPU governor cpu2: ondemand
+CPU governor cpu3: ondemand
+============================================================
+
+=== Curve: prime192v1 (NIST P-192) (NID=409) ===
+  Sizes (compressed points):
+    scalar (Z_q): 24 bytes, point: 25 bytes
+    sk_S = x: 24 B, pk_S = y: 25 B, sk_V = s: 24 B, pk_V = k: 25 B
+    signature (alpha, K, omega, tau, delta): 122 bytes (976 bits)
+    issuing traffic: S->U (a,b) 50 B, U->S e 24 B, S->U (R,c,w,d,ch,sp) 145 B, total 219 B
+    hash-to-curve: RFC 9380 construction, Z from App. H.2, DST "PBSDVSS-AO-V01-F-with-P192_XMD:SHA-256_SSWU_RO_"
+
+  Operation (single-threaded)                     mean us    median us      sd us        ops/s
+  F(info) hash-to-curve                           254.684      254.743      0.290      3926.44
+  Signer (SignResp, cached z)                    6092.102     6095.345     10.519       164.15
+  User (UserSigReq, cached z)                    8721.998     8724.634     14.895       114.65
+  Issuing total = signer + user (cached z)      14814.099    14819.979     25.319        67.50
+  Verify (cached z)                              2646.308     2645.337      9.333       377.89
+  Verify incl. F(info)                           2917.664     2906.868     31.917       342.74
+  Simul (cached z)                               3451.331     3449.277     10.886       289.74
+
+=== Curve: secp224r1 (NIST P-224) (NID=713) ===
+  Sizes (compressed points):
+    scalar (Z_q): 28 bytes, point: 29 bytes
+    sk_S = x: 28 B, pk_S = y: 29 B, sk_V = s: 28 B, pk_V = k: 29 B
+    signature (alpha, K, omega, tau, delta): 142 bytes (1136 bits)
+    issuing traffic: S->U (a,b) 58 B, U->S e 28 B, S->U (R,c,w,d,ch,sp) 169 B, total 255 B
+    hash-to-curve: RFC 9380 construction, Z from App. H.2, DST "PBSDVSS-AO-V01-F-with-P224_XMD:SHA-256_SSWU_RO_"
+
+  Operation (single-threaded)                     mean us    median us      sd us        ops/s
+  F(info) hash-to-curve                          5167.556     5168.432     12.402       193.52
+  Signer (SignResp, cached z)                    1277.220     1276.992      0.830       782.95
+  User (UserSigReq, cached z)                    2589.131     2588.722      1.896       386.23
+  Issuing total = signer + user (cached z)       3866.351     3865.671      2.544       258.64
+  Verify (cached z)                               899.904      899.615      0.544      1111.23
+  Verify incl. F(info)                           6072.716     6072.851     16.230       164.67
+  Simul (cached z)                               1015.584     1014.608      2.408       984.65
+
+=== Curve: prime256v1 (NIST P-256) (NID=415) ===
+  Sizes (compressed points):
+    scalar (Z_q): 32 bytes, point: 33 bytes
+    sk_S = x: 32 B, pk_S = y: 33 B, sk_V = s: 32 B, pk_V = k: 33 B
+    signature (alpha, K, omega, tau, delta): 162 bytes (1296 bits)
+    issuing traffic: S->U (a,b) 66 B, U->S e 32 B, S->U (R,c,w,d,ch,sp) 193 B, total 291 B
+    hash-to-curve: RFC 9380 suite, DST "PBSDVSS-AO-V01-F-with-P256_XMD:SHA-256_SSWU_RO_"
+
+  Operation (single-threaded)                     mean us    median us      sd us        ops/s
+  F(info) hash-to-curve                           333.678      333.764      0.476      2996.90
+  Signer (SignResp, cached z)                     894.098      894.028      0.586      1118.45
+  User (UserSigReq, cached z)                    1998.475     1998.033      1.023       500.38
+  Issuing total = signer + user (cached z)       2892.573     2891.927      1.427       345.71
+  Verify (cached z)                               721.533      720.693      3.057      1385.94
+  Verify incl. F(info)                           1058.782     1058.476      0.949       944.48
+  Simul (cached z)                                774.502      774.408      0.797      1291.15
+
+=== Curve: secp256k1 (Bitcoin) (NID=714) ===
+  Sizes (compressed points):
+    scalar (Z_q): 32 bytes, point: 33 bytes
+    sk_S = x: 32 B, pk_S = y: 33 B, sk_V = s: 32 B, pk_V = k: 33 B
+    signature (alpha, K, omega, tau, delta): 162 bytes (1296 bits)
+    issuing traffic: S->U (a,b) 66 B, U->S e 32 B, S->U (R,c,w,d,ch,sp) 193 B, total 291 B
+    hash-to-curve: RFC 9380 suite, DST "PBSDVSS-AO-V01-F-with-secp256k1_XMD:SHA-256_SSWU_RO_"
+
+  Operation (single-threaded)                     mean us    median us      sd us        ops/s
+  F(info) hash-to-curve                           588.581      588.549      0.585      1699.00
+  Signer (SignResp, cached z)                   10448.237    10450.402     12.417        95.71
+  User (UserSigReq, cached z)                   14770.066    14770.046     17.640        67.70
+  Issuing total = signer + user (cached z)      25218.304    25220.448     29.999        39.65
+  Verify (cached z)                              4445.811     4445.752      7.080       224.93
+  Verify incl. F(info)                           5045.504     5047.468      7.469       198.20
+  Simul (cached z)                               5822.079     5824.989      8.410       171.76
+
+=== Curve: secp384r1 (NIST P-384) (NID=715) ===
+  Sizes (compressed points):
+    scalar (Z_q): 48 bytes, point: 49 bytes
+    sk_S = x: 48 B, pk_S = y: 49 B, sk_V = s: 48 B, pk_V = k: 49 B
+    signature (alpha, K, omega, tau, delta): 242 bytes (1936 bits)
+    issuing traffic: S->U (a,b) 98 B, U->S e 48 B, S->U (R,c,w,d,ch,sp) 289 B, total 435 B
+    hash-to-curve: RFC 9380 suite, DST "PBSDVSS-AO-V01-F-with-P384_XMD:SHA-384_SSWU_RO_"
+
+  Operation (single-threaded)                     mean us    median us      sd us        ops/s
+  F(info) hash-to-curve                           667.704      667.704      0.378      1497.67
+  Signer (SignResp, cached z)                    6674.840     6674.810      1.682       149.82
+  User (UserSigReq, cached z)                   12912.737    12911.384      3.636        77.44
+  Issuing total = signer + user (cached z)      19587.577    19586.241      5.238        51.05
+  Verify (cached z)                              4466.348     4466.134      1.657       223.90
+  Verify incl. F(info)                           5139.640     5138.864      2.130       194.57
+  Simul (cached z)                               5076.449     5076.520      0.718       196.99
+
+=== Curve: secp521r1 (NIST P-521) (NID=716) ===
+  Sizes (compressed points):
+    scalar (Z_q): 66 bytes, point: 67 bytes
+    sk_S = x: 66 B, pk_S = y: 67 B, sk_V = s: 66 B, pk_V = k: 67 B
+    signature (alpha, K, omega, tau, delta): 332 bytes (2656 bits)
+    issuing traffic: S->U (a,b) 134 B, U->S e 66 B, S->U (R,c,w,d,ch,sp) 397 B, total 597 B
+    hash-to-curve: RFC 9380 suite, DST "PBSDVSS-AO-V01-F-with-P521_XMD:SHA-512_SSWU_RO_"
+
+  Operation (single-threaded)                     mean us    median us      sd us        ops/s
+  F(info) hash-to-curve                          1228.188     1226.633      4.255       814.21
+  Signer (SignResp, cached z)                    9954.601     9914.893     82.394       100.46
+  User (UserSigReq, cached z)                   19231.810    19175.184    123.775        52.00
+  Issuing total = signer + user (cached z)      29186.411    29090.061    206.148        34.26
+  Verify (cached z)                              6658.932     6645.305     36.957       150.17
+  Verify incl. F(info)                           7886.190     7873.478     30.771       126.80
+  Simul (cached z)                               7582.863     7565.311     43.303       131.88
+
+=== Curve: brainpoolP256r1 (NID=927) ===
+  Sizes (compressed points):
+    scalar (Z_q): 32 bytes, point: 33 bytes
+    sk_S = x: 32 B, pk_S = y: 33 B, sk_V = s: 32 B, pk_V = k: 33 B
+    signature (alpha, K, omega, tau, delta): 162 bytes (1296 bits)
+    issuing traffic: S->U (a,b) 66 B, U->S e 32 B, S->U (R,c,w,d,ch,sp) 193 B, total 291 B
+    hash-to-curve: RFC 9380 construction, Z from App. H.2, DST "PBSDVSS-AO-V01-F-with-brainpoolP256r1_XMD:SHA-256_SSWU_RO_"
+
+  Operation (single-threaded)                     mean us    median us      sd us        ops/s
+  F(info) hash-to-curve                           356.311      355.172      2.619      2806.54
+  Signer (SignResp, cached z)                    9498.818     9501.491     11.923       105.28
+  User (UserSigReq, cached z)                   13636.275    13635.112     18.189        73.33
+  Issuing total = signer + user (cached z)      23135.093    23137.398     29.690        43.22
+  Verify (cached z)                              4139.937     4136.855     12.689       241.55
+  Verify incl. F(info)                           4498.152     4497.845      6.848       222.31
+  Simul (cached z)                               5386.624     5382.779     17.473       185.65
+
+=== Curve: brainpoolP384r1 (NID=931) ===
+  Sizes (compressed points):
+    scalar (Z_q): 48 bytes, point: 49 bytes
+    sk_S = x: 48 B, pk_S = y: 49 B, sk_V = s: 48 B, pk_V = k: 49 B
+    signature (alpha, K, omega, tau, delta): 242 bytes (1936 bits)
+    issuing traffic: S->U (a,b) 98 B, U->S e 48 B, S->U (R,c,w,d,ch,sp) 289 B, total 435 B
+    hash-to-curve: RFC 9380 construction, Z from App. H.2, DST "PBSDVSS-AO-V01-F-with-brainpoolP384r1_XMD:SHA-384_SSWU_RO_"
+
+  Operation (single-threaded)                     mean us    median us      sd us        ops/s
+  F(info) hash-to-curve                           680.027      679.514      1.521      1470.53
+  Signer (SignResp, cached z)                   24960.274    24962.019      7.379        40.06
+  User (UserSigReq, cached z)                   35197.116    35197.053     10.616        28.41
+  Issuing total = signer + user (cached z)      60157.390    60161.841     17.164        16.62
+  Verify (cached z)                             10579.909    10580.142      4.037        94.52
+  Verify incl. F(info)                          11265.170    11265.173      4.663        88.77
+  Simul (cached z)                              13805.197    13804.535      3.925        72.44
+

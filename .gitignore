@@ -1,0 +1,10 @@
+# compiled programs
+PBSDVSS/pbsdvss_ao
+PBSDVSS/pbsdvss_ao_asan
+PBSDVSSMulticore/pbsdvss_ao_multicore
+PBSDVSSRelic/pbsdvss_ao_relic
+CAO/main
+SHARMA/main
+ZHANG/main
+*.o
+*~

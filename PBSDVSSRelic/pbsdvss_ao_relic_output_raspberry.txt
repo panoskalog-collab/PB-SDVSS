@@ -1,0 +1,62 @@
+============================================================
+Self-tests (RELIC G1)
+============================================================
+Functional tests (50 sessions):
+    [ok]   F(info) is deterministic and lands on the curve
+    [ok]   honest issuing completes (user checks pass)
+    [ok]   honest signatures verify
+    [ok]   Simul outputs verify
+    [ok]   reject: different message
+    [ok]   reject: different info
+    [ok]   reject: different designated verifier
+    [ok]   reject: each of alpha, K, omega, tau, delta modified
+    [ok]   info substitution: honest user check fails
+    [ok]   info substitution: forged signature for info_B rejected
+    [ok]   user rejects inconsistent signer response
+    [ok]   user rejects an incorrect R (selective failure), also with a proof for another r
+    [ok]   user rejects a modified proof (ch or sp)
+    [ok]   user accepts valid keys and rejects the identity as y or k
+Self-tests: all passed (0 failures)
+
+PB-SDVSS (Abe--Okamoto-based) RELIC benchmark metadata
+============================================================
+Benchmark mode: single-threaded process, requested core 0
+Timing method: clock_gettime(CLOCK_MONOTONIC), wall-clock
+Message length: 200 bytes, info length: 32 bytes
+Iterations per repeated run: 1000, warm-up: 100, repetitions: 10
+Timed regions: each algorithm separately; message/info generation excluded.
+  'cached z' variants exclude F(info) (computed once per info, e.g., per epoch).
+Compiler flags recorded: -O3 -Wall -Wextra
+Compiler: GCC-compatible 14.2.0
+RELIC: version 0.7.0, FP_PRIME=256, EP_METHD="PROJC;LWNAF;COMBS;INTER;SSWUM", MD_METHD="SH256"
+F(info): ep_map(len(DST_F) || DST_F || info) [RELIC 0.7.0: no ep_map_dst]
+CPU online cores: 4
+System: Linux 6.12.75+rpt-rpi-v8 aarch64 vanet
+CPU governor cpu0: ondemand
+CPU governor cpu1: ondemand
+CPU governor cpu2: ondemand
+CPU governor cpu3: ondemand
+RELIC parameter set selected by pc_param_set_any(); details printed below.
+============================================================
+
+=== PB-SDVSS (Abe--Okamoto-based) over RELIC G1, active pairing parameters, no pairings ===
+  Sizes (compressed G1 points):
+    scalar: 32 bytes, G1 point: 33 bytes
+    signature (alpha, K, omega, tau, delta): 162 bytes (1296 bits)
+    issuing traffic: S->U (a,b) 66 B, U->S e 32 B, S->U (R,c,w,d,ch,sp) 193 B, total 291 B
+
+--- RELIC pairing parameters ---
+
+-- Curve BN-P256:
+--------------------------------
+
+  Operation (single-threaded)                     mean us    median us      sd us        ops/s
+  F(info) hash-to-curve                           295.459      295.523      0.713      3384.56
+  Signer (SignResp, cached z)                    3277.312     3280.066     17.366       305.13
+  User (UserSigReq, cached z)                    6248.743     6254.193     33.724       160.03
+  Issuing total = signer + user (cached z)       9526.055     9535.712     50.945       104.98
+  Verify (cached z)                              2258.924     2273.429     48.950       442.69
+  Verify incl. F(info)                           2565.006     2581.279     46.191       389.86
+  Simul (cached z)                               2596.165     2610.456     42.777       385.18
+
+CSV results written to: pbsdvss_ao_relic_results_raspberry.csv

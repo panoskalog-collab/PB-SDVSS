@@ -1,0 +1,8 @@
+implementation,parameter_set,operation,iterations,warmup,repetitions,mean_us,median_us,stddev_us,throughput_ops_s,msg_len,info_len,signature_bytes
+PB-SDVSS-AO-RELIC,pc_param_set_any_G1_only,hash_to_curve,1000,100,10,295.459187,295.523244,0.713041,3384.562213,200,32,162
+PB-SDVSS-AO-RELIC,pc_param_set_any_G1_only,signer,1000,100,10,3277.311782,3280.065899,17.365656,305.128125,200,32,162
+PB-SDVSS-AO-RELIC,pc_param_set_any_G1_only,user,1000,100,10,6248.742846,6254.193281,33.724160,160.032190,200,32,162
+PB-SDVSS-AO-RELIC,pc_param_set_any_G1_only,issue_total,1000,100,10,9526.054628,9535.711959,50.944640,104.975254,200,32,162
+PB-SDVSS-AO-RELIC,pc_param_set_any_G1_only,verify,1000,100,10,2258.923833,2273.428911,48.949934,442.688676,200,32,162
+PB-SDVSS-AO-RELIC,pc_param_set_any_G1_only,verify_with_F,1000,100,10,2565.006040,2581.278774,46.191355,389.862630,200,32,162
+PB-SDVSS-AO-RELIC,pc_param_set_any_G1_only,simul,1000,100,10,2596.164561,2610.455521,42.777331,385.183595,200,32,162
